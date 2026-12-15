@@ -1,5 +1,5 @@
 ---
-source_sha: 15991109895eda65
+source_sha: 900ee315f71a6ee9
 layout: post
 title: "On the Day the Riemann Hypothesis Was Proved, I Thought of Classical Music"
 date: 2026-11-21 12:00:00
@@ -9,6 +9,7 @@ categories: [thoughts]
 featured: false
 giscus_comments: true
 lang: en
+published: false
 permalink: /en/blog/2026/riemann-hypothesis-and-classical-music/
 ref: riemann-hypothesis-and-classical-music
 related_posts: false

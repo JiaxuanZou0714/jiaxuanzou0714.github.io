@@ -8,6 +8,7 @@ categories: [thoughts]
 featured: false
 giscus_comments: true
 lang: zh-CN
+published: false
 _styles: |
   .essay-body p {
     margin-bottom: 1.4rem;
