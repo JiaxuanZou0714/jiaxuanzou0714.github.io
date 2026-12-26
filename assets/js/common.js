@@ -62,6 +62,9 @@ $(document).ready(function () {
     if ($mobileNav.length && $myNav.find("li").length) {
       $mobileNav.html($myNav.html());
       var mobileDetails = $mobileNav.closest("details")[0];
+      if (mobileDetails) {
+        mobileDetails.hidden = false;
+      }
       $mobileNav.on("click", "a", function () {
         if (mobileDetails) {
           mobileDetails.open = false;
