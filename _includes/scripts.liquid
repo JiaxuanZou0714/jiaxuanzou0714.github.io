@@ -248,6 +248,12 @@
           {{ listed_post.title }}
           {{ listed_post.description }}
         {% endfor %}
+      {% elsif page.url == '/en/blog/' or page.url == '/en/blog/index.html' %}
+        {% assign listed_posts = site.en_posts %}
+        {% for listed_post in listed_posts %}
+          {{ listed_post.title }}
+          {{ listed_post.description }}
+        {% endfor %}
       {% endif %}
       {% if page.layout == 'archive' and page.documents %}
         {% for document in page.documents %}

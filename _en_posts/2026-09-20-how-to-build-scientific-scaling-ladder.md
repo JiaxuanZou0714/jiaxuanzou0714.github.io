@@ -6,7 +6,7 @@ date: 2026-09-20 10:00:00
 description: "A practical guide to designing and building LLM pretraining scaling ladders: parameter and compute accounting, dense and MoE experimental design, hyperparameter search and schedules, data mixtures and multi-epoch repetition, loss scaling law fitting, downstream prediction, and extrapolation validation."
 tags: [scaling-laws, pretraining, hyperparameter, optimization, llm, empirical-methodology]
 categories: [research]
-featured: false
+featured: true
 giscus_comments: true
 toc:
   sidebar: left

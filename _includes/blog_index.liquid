@@ -1,0 +1,103 @@
+<div class="post blog-index">
+  <header class="post-header">
+    <div class="blog-header-row">
+      <h1 class="post-title">Blog</h1>
+      <nav class="blog-lang-switch" aria-label="Blog language">
+        {% if include.lang == 'en' %}
+          <a class="lang-system-cjk" href="{{ '/blog/' | relative_url }}" hreflang="zh-CN" lang="zh-CN">中文</a>
+          <span class="blog-lang-sep" aria-hidden="true">/</span>
+          <span class="blog-lang-active" aria-current="page">English</span>
+        {% else %}
+          <span class="blog-lang-active" lang="zh-CN" aria-current="page">中文</span>
+          <span class="blog-lang-sep" aria-hidden="true">/</span>
+          <a href="{{ '/en/blog/' | relative_url }}" hreflang="en" lang="en">English</a>
+        {% endif %}
+      </nav>
+    </div>
+    {% if include.subtitle and include.subtitle != '' %}
+      <p class="post-description">{{ include.subtitle }}</p>
+    {% endif %}
+  </header>
+
+  {% if include.lang == 'en' %}
+    {% assign all_posts = site.en_posts | sort: 'date' | reverse %}
+    {% assign postlist = all_posts %}
+  {% else %}
+    {% assign all_posts = site.posts %}
+    {% if page.pagination.enabled %}
+      {% assign postlist = paginator.posts %}
+    {% else %}
+      {% assign postlist = site.posts %}
+    {% endif %}
+  {% endif %}
+
+  {% assign featured_posts = all_posts | where: 'featured', true | sort: 'date' | reverse %}
+  {% if featured_posts.size > 0 %}
+    <section class="blog-section">
+      <h2>Selected Notes</h2>
+      <ul class="selected-post-list">
+        {% for post in featured_posts %}
+          <li>
+            <span class="post-list-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+            <span class="selected-post-title"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>
+              {% if post.redirect == blank %}
+                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              {% elsif post.redirect contains '://' %}
+                <a href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
+              {% else %}
+                <a href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+              {% endif %}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section class="blog-section">
+    <h2>All Posts</h2>
+    <ul class="post-list">
+      {% for post in postlist %}
+        {% if post.external_source == blank %}
+          {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+        {% else %}
+          {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+        {% endif %}
+        <li>
+          <div class="post-list-head">
+            <span class="post-list-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+            <span class="post-list-title"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>
+              {% if post.redirect == blank %}
+                <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              {% elsif post.redirect contains '://' %}
+                <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
+              {% else %}
+                <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+              {% endif %}
+            </span>
+          </div>
+          {% if post.description and post.description != '' %}
+            <p class="post-list-desc"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>{{ post.description }}</p>
+          {% endif %}
+          <p class="post-meta">
+            {% if post.redirect != blank %}
+              {% if post.external_source != blank %}{{ post.external_source }}{% else %}External link{% endif %}
+            {% else %}
+              {{ read_time }} min read
+              {% if post.external_source %} &middot; {{ post.external_source }}{% endif %}
+            {% endif %}
+            {% if site.enable_goatcounter_analytics and post.redirect == blank %}
+              <span class="post-views" {% include goatcounter-paths.liquid document=post %}>
+                &middot; <span class="goatcounter-count">--</span> views
+              </span>
+            {% endif %}
+          </p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if page.pagination.enabled %}
+    {% include pagination.liquid %}
+  {% endif %}
+</div>
