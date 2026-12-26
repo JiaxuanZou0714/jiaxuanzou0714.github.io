@@ -3,6 +3,7 @@ layout: profiles
 permalink: /autobiography/zh/
 title: Background
 description: 我的研究背景与兴趣记录。
+lang: zh-CN
 nav: false
 nav_order: 7
 giscus_comments: true

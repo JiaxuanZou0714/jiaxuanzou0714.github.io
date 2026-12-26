@@ -14,7 +14,7 @@
 
 {% if counterpart %}
   <div class="post-lang-switch">
-    <a href="{{ counterpart.url | relative_url }}" hreflang="{{ switch_lang }}" lang="{{ switch_lang }}">
+    <a href="{{ counterpart.url | relative_url }}" hreflang="{{ switch_lang }}" lang="{{ switch_lang }}"{% if switch_lang == 'zh-CN' %} class="lang-system-cjk"{% endif %}>
       [{{ switch_label }}]
     </a>
   </div>

@@ -1,5 +1,5 @@
 <footer class="site-footer" role="contentinfo">
-  <div class="container">
+  <div class="container{% if page.toc and page.toc.sidebar %} container--with-toc{% endif %}">
     &copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}.
     {% if site.last_updated %}
       Last updated {{ 'now' | date: '%B %d, %Y' }}.

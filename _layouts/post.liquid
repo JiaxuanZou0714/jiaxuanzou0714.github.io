@@ -67,6 +67,12 @@ layout: default
       </div>
       <hr>
     {% endif %}
+    {% if page.toc and page.toc.sidebar %}
+      <details class="toc-mobile">
+        <summary>{% if page.lang == 'zh-CN' %}目录{% else %}Contents{% endif %}</summary>
+        <nav id="toc-mobile-nav" class="toc-nav" aria-label="{% if page.lang == 'zh-CN' %}目录{% else %}Table of contents{% endif %}"></nav>
+      </details>
+    {% endif %}
     <div id="markdown-content">
       {{ content }}
     </div>

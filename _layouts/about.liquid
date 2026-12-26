@@ -4,12 +4,11 @@ layout: default
 <div class="post about-home">
   <header class="post-header about-header">
     <h1 class="post-title">
-      {% if site.title == 'blank' %}
+      {%- if site.title == 'blank' -%}
         {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
-      {% else %}
+      {%- else -%}
         {{ site.title }}
-      {% endif %}
-      <span class="name-zh">（邹嘉轩）</span>
+      {%- endif -%}<span class="name-zh" lang="zh-CN">(邹嘉轩)</span>
     </h1>
     {% if page.subtitle %}
       <p class="desc">{{ page.subtitle }}</p>
