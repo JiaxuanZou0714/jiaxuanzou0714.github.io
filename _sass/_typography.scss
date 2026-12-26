@@ -16,7 +16,7 @@ body:lang(zh-CN) {
   line-height: var(--leading-zh);
 }
 
-:lang(zh-CN) {
+[lang="zh-CN"] {
   text-autospace: normal;
   text-spacing-trim: space-first;
 }
@@ -256,7 +256,16 @@ pre,
 kbd {
   font-family: var(--font-mono);
   font-variant-ligatures: none;
+}
+
+code,
+pre,
+kbd,
+code:lang(zh-CN),
+pre:lang(zh-CN),
+kbd:lang(zh-CN) {
   text-autospace: no-autospace;
+  text-spacing-trim: normal;
 }
 
 code {

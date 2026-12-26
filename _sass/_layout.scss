@@ -97,8 +97,11 @@ nav.toc-nav {
   line-height: 1.45;
   font-variant-numeric: lining-nums tabular-nums;
 
-  ul.nav {
+  > ul.nav {
     display: block;
+  }
+
+  ul.nav {
     list-style: none;
     padding-left: 0;
     margin: 0;
@@ -208,6 +211,10 @@ nav.toc-nav {
 
   nav.toc-nav {
     padding-bottom: 0.15rem;
+
+    ul.nav {
+      display: block;
+    }
 
     ul.nav > li > a.nav-link,
     ul.nav ul.nav > li > a.nav-link {

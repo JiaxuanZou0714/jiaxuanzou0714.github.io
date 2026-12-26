@@ -263,7 +263,11 @@
   }
 
   td a,
-  th a {
+  th a,
+  td > code,
+  th > code,
+  td :not(pre) > code,
+  th :not(pre) > code {
     overflow-wrap: break-word;
   }
 
