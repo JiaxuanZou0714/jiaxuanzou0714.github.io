@@ -6,9 +6,19 @@
 body {
   font-family: var(--font-serif);
   font-size: var(--text-base);
-  line-height: var(--leading-normal);
+  line-height: var(--leading-en);
   color: var(--global-text-color);
-  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+
+body:lang(zh-CN) {
+  line-height: var(--leading-zh);
+}
+
+:lang(zh-CN) {
+  text-autospace: normal;
+  text-spacing-trim: space-first;
 }
 
 p,
@@ -37,6 +47,8 @@ h6 {
   font-weight: 600;
   line-height: var(--leading-title);
   color: var(--global-text-color);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
   margin-top: 1.75em;
   margin-bottom: 0.55em;
 }
@@ -66,10 +78,28 @@ h6 {
   font-weight: 700;
 }
 
+h1:lang(en) {
+  letter-spacing: -0.02em;
+}
+
+h2:lang(en) {
+  letter-spacing: -0.015em;
+}
+
+h1:lang(zh-CN),
+h2:lang(zh-CN),
+h3:lang(zh-CN),
+h4:lang(zh-CN),
+h5:lang(zh-CN),
+h6:lang(zh-CN) {
+  letter-spacing: 0;
+}
+
 // Paragraphs & lists
 p {
   margin-top: 0;
   margin-bottom: 1.05em;
+  text-wrap: pretty;
 }
 
 ul,
@@ -81,6 +111,7 @@ ol {
 
 li {
   margin-bottom: 0.25em;
+  text-wrap: pretty;
 }
 
 // Links
@@ -122,33 +153,64 @@ table {
   }
 
   td {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+.table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.25rem 0 1.5rem;
+
+  > table {
+    margin: 0 auto;
   }
 }
 
 // Booktabs-style academic tables inside blog posts
 .post-content table {
   width: auto;
-  max-width: 100%;
   margin: 1.25rem auto 1.5rem;
   border-collapse: collapse;
   border-top: 1.5px solid #333333;
   border-bottom: 1.5px solid #333333;
+  font-variant-numeric: lining-nums tabular-nums;
 
   thead th {
-    border-bottom: 1px solid #666666;
-    padding: 0.42rem 1rem 0.42rem 0.25rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
     font-weight: 600;
+    line-height: 1.4;
+    border-bottom: 1px solid #666666;
+    padding: 0.48rem 1rem 0.44rem 0.25rem;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   tbody td {
-    border-bottom: 1px solid #eeeeee;
-    padding: 0.38rem 1rem 0.38rem 0.25rem;
+    border-bottom: 0;
+    padding: 0.4rem 1rem 0.4rem 0.25rem;
+    line-height: 1.5;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  tbody tr:first-child td {
+    padding-top: 0.52rem;
   }
 
   tbody tr:last-child td {
-    border-bottom: 0;
+    padding-bottom: 0.52rem;
   }
+
+  thead th:last-child,
+  tbody td:last-child {
+    padding-right: 0.25rem;
+  }
+}
+
+.post-content .table-wrapper > table {
+  margin: 0 auto;
 }
 
 // Blockquotes
@@ -159,7 +221,8 @@ blockquote {
   padding: 0.2em 0 0.2em 1.05em;
   color: #3f3f3f;
   font-size: 0.97em;
-  line-height: var(--leading-normal);
+  line-height: inherit;
+  text-wrap: pretty;
 
   p:last-child {
     margin-bottom: 0;
@@ -193,10 +256,11 @@ pre,
 kbd {
   font-family: var(--font-mono);
   font-variant-ligatures: none;
+  text-autospace: no-autospace;
 }
 
 code {
-  font-size: 0.87em;
+  font-size: 0.84em;
 }
 
 small,

@@ -4,7 +4,11 @@
 
 .post {
   font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
+  line-height: var(--leading-en);
+
+  &:lang(zh-CN) {
+    line-height: var(--leading-zh);
+  }
 
   .post-header {
     margin-bottom: 1.65rem;
@@ -23,18 +27,24 @@
 
   .post-description {
     margin-bottom: 0.6rem;
-    font-size: 0.95rem;
+    font-size: var(--text-md);
     color: var(--global-text-color-light);
-    line-height: var(--leading-normal);
+    line-height: var(--leading-en);
+
+    &:lang(zh-CN) {
+      line-height: 1.65;
+    }
   }
 
   .post-meta,
   .post-tags {
+    font-family: var(--font-sans);
+    font-variant-numeric: lining-nums tabular-nums;
     color: var(--global-text-color-light);
     font-size: var(--text-sm);
     line-height: 1.5;
     margin-bottom: 0.2rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 
     a {
       color: var(--global-text-color-light);
@@ -47,30 +57,49 @@
     }
   }
 
+  .post-tags a {
+    white-space: nowrap;
+  }
+
   .post-lang-switch {
     margin-top: 0.45rem;
+    font-family: var(--font-sans);
     font-size: var(--text-sm);
+    font-variant-numeric: lining-nums tabular-nums;
 
     a {
       color: var(--global-theme-color);
       text-decoration: none;
+      letter-spacing: 0.04em;
 
       &:hover {
         text-decoration: underline;
+      }
+
+      &.lang-system-cjk {
+        font-family: var(--font-system-cjk);
+        letter-spacing: 0;
       }
     }
   }
 }
 
+.lang-system-cjk {
+  font-family: var(--font-system-cjk);
+}
+
 .tag-category-inline {
   margin-top: 0.45rem;
   margin-bottom: 0;
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--global-text-color-light);
 
   a {
     color: var(--global-text-color-light);
     text-decoration: none;
+    white-space: nowrap;
 
     &:hover {
       color: var(--global-theme-color);
@@ -83,7 +112,7 @@
   margin-top: 1.75rem;
 
   h2 {
-    font-size: 1.15rem;
+    font-size: var(--text-xl);
     font-weight: 600;
     border-bottom: 1px solid var(--global-subtle-border-color);
     padding-bottom: 0.2rem;
@@ -102,7 +131,9 @@
 
   .post-meta {
     margin-left: 0.35rem;
+    font-family: var(--font-sans);
     font-size: var(--text-xs);
+    font-variant-numeric: lining-nums tabular-nums;
   }
 }
 
@@ -129,9 +160,10 @@
 
   .post-list-date {
     flex: 0 0 6.2rem;
+    font-family: var(--font-sans);
     font-size: var(--text-sm);
     color: var(--global-text-color-light);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
     white-space: nowrap;
   }
 
@@ -140,7 +172,7 @@
 
     a.post-title {
       font-weight: 600;
-      font-size: 1.03rem;
+      font-size: var(--text-base);
       color: var(--global-text-color);
       text-decoration: none;
 
@@ -153,14 +185,20 @@
 
   .post-list-desc {
     margin: 0.25rem 0 0.2rem 7.05rem;
-    font-size: 0.92rem;
-    line-height: 1.5;
+    font-size: var(--text-md);
+    line-height: 1.55;
     color: #3f3f3f;
   }
 
   .post-meta {
     margin: 0.15rem 0 0 7.05rem;
+    font-family: var(--font-sans);
     font-size: var(--text-xs);
+    font-variant-numeric: lining-nums tabular-nums;
+
+    a {
+      white-space: nowrap;
+    }
   }
 }
 
@@ -187,8 +225,10 @@
 }
 
 .archive-views {
+  font-family: var(--font-sans);
   color: var(--global-text-color-light);
   font-size: var(--text-xs);
+  font-variant-numeric: lining-nums tabular-nums;
   margin-left: 0.35rem;
 }
 
@@ -211,18 +251,20 @@
   li,
   blockquote,
   figcaption,
-  .caption,
-  a,
-  td,
-  th {
-    overflow-wrap: anywhere;
+  .caption {
+    overflow-wrap: break-word;
   }
 
+  a,
   :not(pre) > code,
   kbd,
   samp {
     overflow-wrap: anywhere;
-    word-break: break-word;
+  }
+
+  td a,
+  th a {
+    overflow-wrap: break-word;
   }
 
   pre,
@@ -231,13 +273,6 @@
     max-width: 100%;
     overflow-x: auto;
     white-space: pre;
-  }
-
-  table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
   }
 
   img,
@@ -264,7 +299,7 @@
   margin-top: 2rem;
 
   h2 {
-    font-size: 1.15rem;
+    font-size: var(--text-xl);
     margin-top: 0;
     margin-bottom: 0.65rem;
   }
@@ -283,6 +318,8 @@
   padding: 0;
   margin: 1.5rem 0;
   gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
 
   .page-item {
     .page-link {
@@ -291,7 +328,9 @@
       color: var(--global-text-color);
       background: var(--global-bg-color);
       padding: 0.3rem 0.65rem;
+      font-family: var(--font-sans);
       font-size: var(--text-sm);
+      font-variant-numeric: lining-nums tabular-nums;
       text-decoration: none;
 
       &:hover {

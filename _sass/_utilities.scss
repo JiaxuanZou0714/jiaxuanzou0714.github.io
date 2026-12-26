@@ -22,7 +22,7 @@ pre {
   border-radius: 2px;
   padding: 0.8rem 1rem;
   margin-bottom: 1.1rem;
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
   overflow-x: auto;
   white-space: pre;
@@ -44,7 +44,7 @@ code {
   color: var(--global-text-color);
   background-color: var(--global-code-bg-color);
   border-radius: 2px;
-  padding: 0.12em 0.3em;
+  padding: 0.08em 0.25em;
   white-space: normal;
   word-wrap: break-word;
 }
@@ -57,8 +57,8 @@ code {
     top: 0.4rem;
     right: 0.45rem;
     padding: 0.12rem 0.45rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
     color: var(--global-text-color-light);
     background-color: var(--global-bg-color);
     border: 1px solid var(--global-divider-color);

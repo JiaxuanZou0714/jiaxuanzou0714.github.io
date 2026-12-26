@@ -6,7 +6,7 @@
   margin-top: 1rem;
 
   h2.bibliography {
-    font-size: 1.15rem;
+    font-size: var(--text-xl);
     font-weight: 600;
     color: var(--global-text-color);
     border-bottom: 1px solid var(--global-subtle-border-color);
@@ -31,7 +31,7 @@
       }
 
       .author {
-        font-size: 0.95rem;
+        font-size: var(--text-md);
         color: #2f2f2f;
         line-height: 1.48;
 
@@ -51,18 +51,22 @@
       }
 
       .periodical {
-        font-size: 0.92rem;
+        font-size: var(--text-md);
         color: var(--global-text-color-light);
         line-height: 1.45;
+        font-variant-numeric: lining-nums tabular-nums;
       }
 
       .links {
-        margin-top: 0.15rem;
-        font-size: 0.88rem;
+        margin-top: 0.2rem;
+        font-family: var(--font-sans);
+        font-size: var(--text-sm);
+        font-variant-numeric: lining-nums tabular-nums;
 
         a.pub-link {
           display: inline;
           margin-right: 0.45rem;
+          letter-spacing: 0.04em;
           color: var(--global-theme-color);
           text-decoration: none;
           cursor: pointer;
@@ -84,13 +88,13 @@
 
         p {
           margin: 0;
-          line-height: var(--leading-normal);
+          line-height: var(--leading-en);
         }
 
         pre {
           margin: 0;
           padding: 0.5rem;
-          font-size: 0.82rem;
+          font-size: var(--text-xs);
           line-height: 1.45;
         }
       }
@@ -107,8 +111,9 @@
   max-width: 100%;
   padding: 0.35rem 0.6rem;
   margin-bottom: 1rem;
-  font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
   border: 1px solid var(--global-divider-color);

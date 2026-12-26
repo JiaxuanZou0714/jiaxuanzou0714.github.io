@@ -23,35 +23,61 @@ $red-color: #9b1c1c !default;
 $orange-color: #9a5b13 !default;
 $green-color: #215d42 !default;
 
-// Typography: unified academic serif + clean monospace
+// Typography: Option 1A — academic serif prose, Inter UI sans, system CJK for isolated labels, clean monospace
 $font-family-serif:
-  Georgia,
-  "Times New Roman",
+  "Source Serif 4",
+  "Source Serif 4 Fallback",
+  "Noto Serif SC",
   "Songti SC",
   "Noto Serif CJK SC",
   "STSong",
   "SimSun",
+  Georgia,
   serif !default;
-$font-family-sans: $font-family-serif !default;
+$font-family-sans:
+  "Inter",
+  "Inter Fallback",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  "Helvetica Neue",
+  Arial,
+  "PingFang SC",
+  "Hiragino Sans GB",
+  "Noto Sans CJK SC",
+  "Microsoft YaHei",
+  sans-serif !default;
+$font-family-system-cjk:
+  "Source Serif 4",
+  "Source Serif 4 Fallback",
+  "Songti SC",
+  "Noto Serif CJK SC",
+  "STSong",
+  "SimSun",
+  Georgia,
+  serif !default;
 $font-family-mono:
   "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !default;
 
-// Restrained academic type scale
-$text-xs: 0.8rem !default;
-$text-sm: 0.9rem !default;
+// Consolidated academic type scale
+$text-xs: 0.8125rem !default;
+$text-sm: 0.875rem !default;
+$text-md: 0.9375rem !default;
 $text-base: 1.02rem !default;
-$text-lg: 1.1rem !default;
+$text-lg: 1.125rem !default;
 $text-xl: 1.2rem !default;
-$text-2xl: 1.32rem !default;
+$text-2xl: 1.35rem !default;
 $text-3xl: 1.5rem !default;
-$text-4xl: 1.7rem !default;
+$text-4xl: 1.72rem !default;
 $text-5xl: 2rem !default;
 
-// Line heights
+// Line heights (language-specific prose leading)
 $leading-tight: 1.25 !default;
 $leading-title: 1.32 !default;
-$leading-normal: 1.65 !default;
-$leading-relaxed: 1.74 !default;
+$leading-en: 1.6 !default;
+$leading-zh: 1.78 !default;
+$leading-normal: $leading-en !default;
+$leading-relaxed: $leading-zh !default;
 
 // Minimal geometry
 $radius-xs: 2px !default;

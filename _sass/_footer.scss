@@ -7,7 +7,9 @@
   padding-bottom: 2.25rem;
   background-color: transparent;
   color: var(--global-text-color-light);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
+  font-variant-numeric: lining-nums tabular-nums;
 
   .container {
     border-top: 1px solid var(--global-divider-color);
