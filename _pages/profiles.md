@@ -3,6 +3,7 @@ layout: profiles
 permalink: /autobiography/
 title: Background
 description: Notes on my research background and interests.
+lang: en
 nav: false
 nav_order: 7
 giscus_comments: true
@@ -14,7 +15,7 @@ profiles:
     more_info: >
 ---
 
-<p class="text-muted">Language: English | <a href="{{ '/autobiography/zh/' | relative_url }}">中文</a></p>
+<p class="text-muted">Language: English | <a class="lang-system-cjk" href="{{ '/autobiography/zh/' | relative_url }}" hreflang="zh-CN" lang="zh-CN">中文</a></p>
 
 ## Why Mathematics
 

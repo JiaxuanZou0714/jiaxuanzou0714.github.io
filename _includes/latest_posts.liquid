@@ -11,7 +11,7 @@
       {% for item in latest_posts limit: latest_posts_limit %}
         <tr>
           <th scope="row">{{ item.date | date: '%Y-%m-%d' }}</th>
-          <td>
+          <td{% if item.lang %} lang="{{ item.lang }}"{% endif %}>
             {% if item.redirect == blank %}
               <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
             {% elsif item.redirect contains '://' %}

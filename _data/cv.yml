@@ -9,14 +9,14 @@ cv:
       username: YE6iiwUAAAAJ
 
   address:
-    city: Xi'an
+    city: Xi’an
     region: Shaanxi
     countryCode: CN
 
   sections:
     Education:
-      - institution: Xi'an Jiaotong University
-        location: Xi'an, China
+      - institution: Xi’an Jiaotong University
+        location: Xi’an, China
         area: Mathematics and Statistics
         studyType: B.S. Student
         start_date: "2024"
@@ -61,13 +61,13 @@ cv:
           - Work on the relation among optimizer design, model architecture, and training configuration under scaling-law regimes.
           - Help maintain the optimizer library, including the Nora optimizer entry.
 
-      - company: Xi'an Jiaotong University Deep Learning Seminar
+      - company: Xi’an Jiaotong University Deep Learning Seminar
         position: Founder and Organizer
-        location: Xi'an, China
+        location: Xi’an, China
         start_date: "2024-09"
         end_date: Present
         highlights:
-          - Started an undergraduate deep learning seminar at Xi'an Jiaotong University.
+          - Started an undergraduate deep learning seminar at Xi’an Jiaotong University.
           - The seminar later attracted more than one thousand participants from across China and led to research collaborations.
 
     Publications:

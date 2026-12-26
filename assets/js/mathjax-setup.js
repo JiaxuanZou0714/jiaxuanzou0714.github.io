@@ -38,6 +38,9 @@ window.MathJax = {
     ],
     packages: { "[+]": ["boldsymbol"] },
   },
+  chtml: {
+    scale: 0.94,
+  },
   options: {
     renderActions: {
       addCss: [

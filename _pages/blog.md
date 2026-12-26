@@ -42,7 +42,7 @@ pagination:
       <ul class="selected-post-list">
         {% for post in featured_posts %}
           <li>
-            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <a href="{{ post.url | relative_url }}"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>{{ post.title }}</a>
             <span class="post-meta">({{ post.date | date: '%b %Y' }})</span>
           </li>
         {% endfor %}
@@ -70,7 +70,7 @@ pagination:
         <li>
           <div class="post-list-head">
             <span class="post-list-date">{{ post.date | date: '%Y-%m-%d' }}</span>
-            <span class="post-list-title">
+            <span class="post-list-title"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>
               {% if post.redirect == blank %}
                 <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
               {% elsif post.redirect contains '://' %}
@@ -81,7 +81,7 @@ pagination:
             </span>
           </div>
           {% if post.description and post.description != '' %}
-            <p class="post-list-desc">{{ post.description }}</p>
+            <p class="post-list-desc"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>{{ post.description }}</p>
           {% endif %}
           <p class="post-meta">
             {{ read_time }} min read

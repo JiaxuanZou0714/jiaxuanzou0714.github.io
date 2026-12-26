@@ -24,11 +24,11 @@ latest_posts:
   limit: 8
 ---
 
-I am an undergraduate student in Mathematics and Statistics at [Xi'an Jiaotong University](https://en.xjtu.edu.cn/), and currently with the [Moonshot AI (Kimi)](https://www.kimi.com/) Pre-training team. Previously, I was a research intern in the [ByteDance Seed Pre-training team](https://seed.bytedance.com/en/) and at the [Gaoling School of Artificial Intelligence](https://ai.ruc.edu.cn/), Renmin University of China, advised by [Prof. Yong Liu](https://gsai.ruc.edu.cn/liuyong).
+I am an undergraduate student in Mathematics and Statistics at [Xi'an Jiaotong University](https://en.xjtu.edu.cn/), and currently with the [Moonshot AI (Kimi)](https://www.kimi.com/) Pre-training team. Previously, I was a research intern in the [ByteDance Seed Pre-training team](https://seed.bytedance.com/en/) and at the [Gaoling School of Artificial Intelligence](https://ai.ruc.edu.cn/), Renmin University of China, advised by [Prof.&nbsp;Yong&nbsp;Liu](https://gsai.ruc.edu.cn/liuyong).
 
 My research centers on pre-training and scaling. I study how model architectures, data, and optimization jointly determine learning efficiency, training stability, and model capabilities. My approach connects empirical training phenomena with mathematical analysis and controlled experiments, aiming to make large-scale training more predictable.
 
-I write research notes on my blog and welcome conversations on these topics. I am interested in future research opportunities in LLM pre-training and AI theory. More background: [English]({{ '/autobiography/' | relative_url }}) / <a href="{{ '/autobiography/zh/' | relative_url }}" style="white-space: nowrap;">中文</a>.
+I write research notes on my blog and welcome conversations on these topics. I am interested in future research opportunities in LLM pre-training and AI theory. More background: [English]({{ '/autobiography/' | relative_url }})&nbsp;/&nbsp;<a class="lang-system-cjk" href="{{ '/autobiography/zh/' | relative_url }}" hreflang="zh-CN" lang="zh-CN" style="white-space: nowrap;">中文</a>.
 
 ## Research Interests
 

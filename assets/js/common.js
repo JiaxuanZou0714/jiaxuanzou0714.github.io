@@ -58,6 +58,20 @@ $(document).ready(function () {
       offset: 100,
     });
 
+    var $mobileNav = $("#toc-mobile-nav");
+    if ($mobileNav.length && $myNav.find("li").length) {
+      $mobileNav.html($myNav.html());
+      var mobileDetails = $mobileNav.closest("details")[0];
+      if (mobileDetails) {
+        mobileDetails.hidden = false;
+      }
+      $mobileNav.on("click", "a", function () {
+        if (mobileDetails) {
+          mobileDetails.open = false;
+        }
+      });
+    }
+
     // Refresh scrollspy after MathJax finishes rendering,
     // since equations change page height and heading positions.
     // The MathJax configuration can exist before startup.promise is created.
@@ -65,6 +79,14 @@ $(document).ready(function () {
       $("body").scrollspy("refresh");
     });
   }
+
+  // wrap markdown tables so borders stay intact while wide tables scroll
+  $("#markdown-content table").each(function () {
+    var $table = $(this);
+    if (!$table.closest(".table-wrapper").length) {
+      $table.wrap('<div class="table-wrapper"></div>');
+    }
+  });
 
   // add css to jupyter notebooks
   const cssLink = document.createElement("link");

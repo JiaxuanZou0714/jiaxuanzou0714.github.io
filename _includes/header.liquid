@@ -1,5 +1,5 @@
 <header class="site-header">
-  <div class="container">
+  <div class="container{% if page.toc and page.toc.sidebar %} container--with-toc{% endif %}">
     <nav class="site-nav" role="navigation" aria-label="Main navigation">
       {% if page.permalink != '/' %}
         <a class="site-title" href="{{ '/' | relative_url }}">
