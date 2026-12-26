@@ -84,8 +84,12 @@ pagination:
             <p class="post-list-desc"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>{{ post.description }}</p>
           {% endif %}
           <p class="post-meta">
-            {{ read_time }} min read
-            {% if post.external_source %} &middot; {{ post.external_source }}{% endif %}
+            {% if post.redirect != blank %}
+              {% if post.external_source != blank %}{{ post.external_source }}{% else %}External link{% endif %}
+            {% else %}
+              {{ read_time }} min read
+              {% if post.external_source %} &middot; {{ post.external_source }}{% endif %}
+            {% endif %}
             {% if site.enable_goatcounter_analytics and post.redirect == blank %}
               <span class="post-views" {% include goatcounter-paths.liquid document=post %}>
                 &middot; <span class="goatcounter-count">--</span> views
