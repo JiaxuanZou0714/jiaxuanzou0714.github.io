@@ -46,27 +46,62 @@ body {
   min-width: 0;
 }
 
+/* Prose measure scoped to prose blocks; tables, figures, code, and display math keep full column width */
+#markdown-content:lang(en) {
+  > p,
+  > ul,
+  > ol,
+  > blockquote,
+  > dl {
+    max-width: 65ch;
+  }
+
+  > p:has(> img:only-child),
+  > p:has(> picture:only-child) {
+    max-width: none;
+  }
+}
+
+#markdown-content:lang(zh-CN) {
+  > p,
+  > ul,
+  > ol,
+  > blockquote,
+  > dl {
+    max-width: 40em;
+    max-width: 40ic;
+  }
+
+  > p:has(> img:only-child),
+  > p:has(> picture:only-child) {
+    max-width: none;
+  }
+}
+
 /* Margin table of contents for long posts */
 .toc-layout {
   display: block;
 }
 
 .toc-column {
-  margin-bottom: 1.5rem;
+  display: none;
 }
 
 .toc-nav:empty {
   display: none;
 }
 
-.toc-nav {
-  font-size: 0.85rem;
+nav.toc-nav {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   line-height: 1.45;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--global-subtle-border-color);
+  font-variant-numeric: lining-nums tabular-nums;
+
+  > ul.nav {
+    display: block;
+  }
 
   ul.nav {
-    display: block;
     list-style: none;
     padding-left: 0;
     margin: 0;
@@ -74,32 +109,132 @@ body {
 
   ul.nav ul.nav {
     padding-left: 0.85rem;
-    margin-top: 0.15rem;
+    padding-bottom: 0;
+    margin-top: 0.12rem;
   }
 
   li {
-    margin: 0.18rem 0;
+    margin: 0.16rem 0;
   }
 
-  a.nav-link {
+  ul.nav > li > a.nav-link,
+  ul.nav ul.nav > li > a.nav-link {
     display: block;
-    padding: 0.1rem 0 0.1rem 0.55rem;
+    padding: 0.12rem 0 0.12rem 0.6rem;
+    font-size: inherit;
+    font-weight: 400;
     border-left: 2px solid transparent;
     color: var(--global-text-color-light);
+    background-color: transparent;
     text-decoration: none;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 
-    &:hover {
+    &:hover,
+    &:focus {
+      padding: 0.12rem 0 0.12rem 0.6rem;
       color: var(--global-text-color);
+      background-color: transparent;
+      border-left: 2px solid transparent;
       text-decoration: underline;
     }
 
-    &.active {
+    &.active,
+    &.active:hover,
+    &.active:focus {
+      padding: 0.12rem 0 0.12rem 0.6rem;
       color: var(--global-text-color);
       font-weight: 600;
-      border-left-color: var(--global-text-color);
+      border-left: 2px solid var(--global-text-color);
       background-color: transparent;
+    }
+  }
+}
+
+.toc-column nav.toc-nav {
+  ul.nav li:has(ul.nav a.nav-link.active) > a.nav-link.active,
+  ul.nav li:has(ul.nav a.nav-link.active) > a.nav-link.active:hover,
+  ul.nav li:has(ul.nav a.nav-link.active) > a.nav-link.active:focus {
+    border-left-color: transparent;
+    font-weight: 500;
+  }
+}
+
+/* Mobile collapsible TOC below 1080px */
+.toc-mobile {
+  margin: 0 0 1.5rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--global-subtle-border-color);
+  border-radius: var(--radius-sm);
+  background-color: #fafafa;
+  font-family: var(--font-sans);
+
+  &[hidden],
+  &:has(.toc-nav:empty) {
+    display: none;
+  }
+
+  > summary {
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--global-text-color);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 5px solid var(--global-text-color-light);
+      transition: transform var(--transition-fast);
+    }
+  }
+
+  &[open] > summary {
+    margin-bottom: 0.5rem;
+
+    &::before {
+      transform: rotate(90deg);
+    }
+  }
+
+  nav.toc-nav {
+    padding-bottom: 0.15rem;
+
+    ul.nav {
+      display: block;
+    }
+
+    ul.nav > li > a.nav-link,
+    ul.nav ul.nav > li > a.nav-link {
+      border-left: 0;
+      padding: 0.18rem 0;
+
+      &:hover,
+      &:focus {
+        border-left: 0;
+        padding: 0.18rem 0;
+      }
+
+      &.active,
+      &.active:hover,
+      &.active:focus {
+        border-left: 0;
+        padding: 0.18rem 0;
+        font-weight: 400;
+        color: var(--global-text-color-light);
+      }
     }
   }
 }
@@ -121,6 +256,7 @@ body {
   }
 
   .toc-column {
+    display: block;
     position: sticky;
     top: 1.5rem;
     max-height: calc(100vh - 3rem);
@@ -129,8 +265,11 @@ body {
     padding-right: 0.25rem;
   }
 
-  .toc-nav {
-    border-bottom: 0;
+  .toc-mobile {
+    display: none;
+  }
+
+  nav.toc-nav {
     padding-bottom: 0.5rem;
   }
 }

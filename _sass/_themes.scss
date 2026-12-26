@@ -1,6 +1,7 @@
 /*******************************************************************************
  * Theme CSS custom properties (light academic paper only)
  ******************************************************************************/
+@use "sass:meta";
 @use "variables" as v;
 
 :root {
@@ -21,12 +22,14 @@
   --global-card-bg-color: #{v.$white-color};
   --global-highlight-color: #{v.$link-color};
 
-  --font-serif: #{v.$font-family-serif};
-  --font-sans: #{v.$font-family-sans};
-  --font-mono: #{v.$font-family-mono};
+  --font-serif: #{meta.inspect(v.$font-family-serif)};
+  --font-sans: #{meta.inspect(v.$font-family-sans)};
+  --font-system-cjk: #{meta.inspect(v.$font-family-system-cjk)};
+  --font-mono: #{meta.inspect(v.$font-family-mono)};
 
   --text-xs: #{v.$text-xs};
   --text-sm: #{v.$text-sm};
+  --text-md: #{v.$text-md};
   --text-base: #{v.$text-base};
   --text-lg: #{v.$text-lg};
   --text-xl: #{v.$text-xl};
@@ -37,6 +40,8 @@
 
   --leading-tight: #{v.$leading-tight};
   --leading-title: #{v.$leading-title};
+  --leading-en: #{v.$leading-en};
+  --leading-zh: #{v.$leading-zh};
   --leading-normal: #{v.$leading-normal};
   --leading-relaxed: #{v.$leading-relaxed};
 
