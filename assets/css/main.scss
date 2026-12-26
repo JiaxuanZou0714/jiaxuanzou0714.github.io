@@ -10,6 +10,7 @@
   $max-content-width: {{ site.max_width | default: "740px" }}
 );
 
+@use "fonts";
 @use "themes";
 @use "layout";
 @use "typography";

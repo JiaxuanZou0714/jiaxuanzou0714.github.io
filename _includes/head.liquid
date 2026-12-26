@@ -28,14 +28,26 @@
 
 <!-- Network warmup for shared CDNs -->
 {% assign google_fonts_url = site.third_party_libraries.google_fonts.url.fonts %}
+{% assign page_lang = page.lang | default: site.lang | default: 'en' %}
+{% assign page_url_prefix = page.url | slice: 0, 6 %}
+{% assign load_cjk_fonts = false %}
+{% if page_lang contains 'zh' or page.url == '/' or page.url == '/index.html' or page_url_prefix == '/blog/' or page.url == '/blog' or page.url contains '/zh/' %}
+  {% unless page.url contains '/en/blog/' %}
+    {% assign load_cjk_fonts = true %}
+  {% endunless %}
+{% endif %}
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-{% if google_fonts_url and google_fonts_url != '' %}
+{% if load_cjk_fonts and google_fonts_url and google_fonts_url != '' %}
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {% endif %}
+
+<!-- Preload self-hosted primary variable Roman fonts -->
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-roman.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/inter-roman.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 <!-- Bootstrap -->
 <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
@@ -51,8 +63,8 @@
   >
 {% endif %}
 
-{% if google_fonts_url and google_fonts_url != '' %}
-  <link defer rel="stylesheet" type="text/css" href="{{ google_fonts_url }}">
+{% if load_cjk_fonts and google_fonts_url and google_fonts_url != '' %}
+  <link rel="stylesheet" href="{{ google_fonts_url }}">
 {% endif %}
 
 <!-- Code Syntax Highlighting -->

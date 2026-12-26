@@ -9,5 +9,20 @@ module.exports = {
   // that lifts a zoomed image/overlay above the TOC sidebar.
   // MDB (now served locally) creates waves-ripple elements at runtime when
   // elements opt into the waves effect, so keep those rules as well.
-  safelist: [":root", /data-theme/, /^medium-zoom/, /^waves/],
+  // table-wrapper, toc-mobile, and lang-system-cjk (plus their nested/state
+  // selectors) and :lang(...) rules are retained via greedy safelisting so
+  // PurgeCSS does not drop compound or descendant rules for runtime-added DOM.
+  safelist: {
+    standard: [
+      ":root",
+      /data-theme/,
+      /^medium-zoom/,
+      /^waves/,
+      "table-wrapper",
+      "toc-mobile",
+      "lang-system-cjk",
+      /:lang/,
+    ],
+    greedy: [/table-wrapper/, /toc-mobile/, /lang-system-cjk/, /:lang/],
+  },
 };
