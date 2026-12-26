@@ -597,6 +597,14 @@ async function translateFile(fileName, cache) {
   const raw = await readFile(path.join(SOURCE_DIR, fileName), "utf8");
   const { frontMatter, body } = splitFrontMatter(raw);
   if (frontMatter === null) return { fileName, skipped: "no front matter" };
+  const redirectRaw = frontMatter.match(/^redirect:[ \t]*(.*)$/m)?.[1]?.trim() ?? "";
+  const redirectValue =
+    /^".*"$/s.test(redirectRaw) || /^'.*'$/s.test(redirectRaw)
+      ? redirectRaw.slice(1, -1).trim()
+      : redirectRaw;
+  if (redirectValue && !/^(?:null|~|false)$/i.test(redirectValue)) {
+    return { fileName, skipped: "redirect post" };
+  }
   if (!/^lang:[ \t]*zh-CN[ \t]*$/m.test(frontMatter)) {
     return { fileName, skipped: `lang is not ${SOURCE_LANG}` };
   }
