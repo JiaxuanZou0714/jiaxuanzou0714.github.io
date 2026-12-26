@@ -102,7 +102,7 @@ $$
 
 训练中动态增大 batch（batch ramp / warmup）是大模型预训练的常见配置，只是较少单独绘入 loss 曲线。GPT-3 的 batch 在前 4–12B tokens 由 32k 线性增至 full batch；Llama 3 405B 分阶段由 4M 增至 8M 再至 16M；OLMo-65B 自 2M 起每 100B tokens 翻倍至 16M。其适用前提是模型大、采用同步数据并行、GPU 数多、并行效率重要；小模型、LoRA/SFT、CV 训练通常固定 batch 而仅调整 learning rate。
 
-是否增大取决于当前是否接近 critical batch size。McCandlish 等提出的 gradient noise scale 用于估计「最大有用 batch size」，且随 loss 下降而增大；OLMo 的 CBS 研究亦发现 CBS 早期快速上升、随后趋于平台。但 batch 过大会损失 token efficiency：固定预算下更新步数减少，loss 反而变差。critical batch size 即数据并行效率与 token efficiency 的折中点。
+是否增大取决于当前是否接近 critical batch size。McCandlish 等提出的 gradient noise scale 用于估计“最大有用 batch size”，且随 loss 下降而增大；OLMo 的 CBS 研究亦发现 CBS 早期快速上升、随后趋于平台。但 batch 过大会损失 token efficiency：固定预算下更新步数减少，loss 反而变差。critical batch size 即数据并行效率与 token efficiency 的折中点。
 
 ## 3. 最优 batch size schedule
 
@@ -144,7 +144,7 @@ $$
 b^*(t)=\operatorname{clip}\!\left(c\,(T-t+1)^{\frac{1}{2\beta}-1},\,B_{\min},\,B_{\max}\right).
 $$
 
-实践中「先维持小 batch、后跳至大 batch」即该连续解的离散化；当仅允许 2 的幂时表现为翻倍。
+实践中“先维持小 batch、后跳至大 batch”即该连续解的离散化；当仅允许 2 的幂时表现为翻倍。
 
 ### 3.3 进一步优化 T
 
@@ -172,7 +172,7 @@ $$
 
 且增长段占比随 $$D$$ 减小，$$\frac{T^*-T_1^*}{T^*}\asymp D^{-\frac{1-1/\beta-s}{2-1/\beta}}$$。直观上，hard task 早期稀缺的是更新步数而非低噪声梯度，故应长期维持小 batch 以累积步数，后期再以大 batch 降噪。FSL 称此形态为 stable-growth，即 batch 版的 WSD。LLM 预训练属于此类。
 
-由此「中途 Double GBS」得到解释：连续最优为单调快速增长，工程上受限于少数可用 batch size，在曲线上即表现为一两次竖直跳变；单次翻倍是截断幂律的工程近似。
+由此“中途 Double GBS”得到解释：连续最优为单调快速增长，工程上受限于少数可用 batch size，在曲线上即表现为一两次竖直跳变；单次翻倍是截断幂律的工程近似。
 
 ### 3.4 两段式与多段式的显式解
 
@@ -204,7 +204,7 @@ $$
 
 变分解需预先估计 $$s,\beta,K$$。更易落地的方法是直接追踪 critical batch size：OLMo 的 CBS 研究在线估计 CBS，自小 batch 起步，待 CBS 增大后翻倍，在 OLMo 1B 上节省约 43% 的更新步数而不损 loss。
 
-需注意「最优」依赖于目标函数：固定预算的最终 validation loss、达到目标 loss 的 wall-clock、或计入通信与利用率成本，对应不同的最优 $$b(t)$$。FSL 的主分析基于 vanilla SGD 与常数 learning rate；现代 LLM 多用 AdamW，联合的 learning-rate / batch-size schedule 仍需进一步分析。
+需注意“最优”依赖于目标函数：固定预算的最终 validation loss、达到目标 loss 的 wall-clock、或计入通信与利用率成本，对应不同的最优 $$b(t)$$。FSL 的主分析基于 vanilla SGD 与常数 learning rate；现代 LLM 多用 AdamW，联合的 learning-rate / batch-size schedule 仍需进一步分析。
 
 ## 4. NQM 上的数值验证
 
@@ -255,7 +255,7 @@ $$
 
 ## 5. 真实 transformer 上的验证
 
-NQM 有一个固有弱点：它的期望 loss 被刻意构造成与 FSL 同构，所以「最优 schedule 在 NQM 里胜出」近乎自证。为打破这一循环，在真实 transformer 上重做对比：模型不再为 FSL 量身定做。
+NQM 有一个固有弱点：它的期望 loss 被刻意构造成与 FSL 同构，所以“最优 schedule 在 NQM 里胜出”近乎自证。为打破这一循环，在真实 transformer 上重做对比：模型不再为 FSL 量身定做。
 
 设置：一个 45M 参数的标准 GPT（6 层，$$d=512$$，block 1024），在 FineWeb（GPT-2 tokenizer）上用 AdamW 训练，learning rate **全程恒定**（8M token 线性 warmup 后不变），固定总预算 **600M tokens**，同一初始化与数据顺序，**唯一变量是 batch schedule**。对比四条：常数 batch 64k / 128k / 512k tokens，以及一条 late-switch 翻倍 ramp（64k→128k→256k→512k）。
 
@@ -277,7 +277,7 @@ NQM 有一个固有弱点：它的期望 loss 被刻意构造成与 FSL 同构�
 | 常数 64k | 4.145 | 9156 |
 | **翻倍 ramp** | **4.091** | 6182 |
 
-翻倍 ramp 在第 5990 步（消耗 520M tokens）即达到最强常数 batch（64k）的最终 loss，**少用约 35% 的 optimizer step**，并继续下降到 4.091，低于所有常数 batch。这与 OLMo「同 loss 省 43% step」一致，也是 §1、§3 的机制在真实 AdamW transformer 上的体现：小 batch 在前累积步数，大 batch 在后降低噪声。
+翻倍 ramp 在第 5990 步（消耗 520M tokens）即达到最强常数 batch（64k）的最终 loss，**少用约 35% 的 optimizer step**，并继续下降到 4.091，低于所有常数 batch。这与 OLMo“同 loss 省 43% step”一致，也是 §1、§3 的机制在真实 AdamW transformer 上的体现：小 batch 在前累积步数，大 batch 在后降低噪声。
 
 须诚实标注四点：
 
@@ -286,13 +286,13 @@ NQM 有一个固有弱点：它的期望 loss 被刻意构造成与 FSL 同构�
 3. **AdamW $$\neq$$ FSL 的 vanilla SGD。** 经验上大 batch 末段的收益甚至超过该拟合的预测，说明 Adam 下的噪声–batch 关系与 SGD 理论并不完全一致。
 4. **单 seed、单次跑**，无误差棒。
 
-因此这一节的结论是有限而明确的：**late-switch 翻倍 schedule 在真实 transformer 上确实优于常数 batch，验证了 §3 的定性预测；但「最优切换点」依赖一个实践中拿不到的 $$\beta$$，目前的 ramp 仍是经验选择。把它 principled 化的现实方向不是离线拟合，而是单次训练内的在线自适应（如 CBS tracking），这仍是开放问题。**
+因此这一节的结论是有限而明确的：**late-switch 翻倍 schedule 在真实 transformer 上确实优于常数 batch，验证了 §3 的定性预测；但“最优切换点”依赖一个实践中拿不到的 $$\beta$$，目前的 ramp 仍是经验选择。把它 principled 化的现实方向不是离线拟合，而是单次训练内的在线自适应（如 CBS tracking），这仍是开放问题。**
 
 训练代码 `experiments/bsched_gpt.py`，FSL 拟合诊断 `experiments/fit_fsl.py`。
 
 ## 小结
 
-后期增大 batch 的本质，是噪声损耗项 $$\frac{\eta^2}{2B}\operatorname{tr}(HC)$$ 随 $$1/B$$ 衰减、而 $$B_{\text{crit}}\sim \eta\operatorname{tr}(HC)/\|\mu\|^2$$ 随训练增大；固定 learning rate 下增大 batch 近似于一次 learning-rate decay，并提升硬件利用率。该做法见于 GPT-3、Llama 3、OLMo，仅较少绘入主图。最优 schedule 为截断幂律，在 LLM 的 hard regime 与离散约束下退化为「长期小 batch + 后期若干次翻倍」；Apertus 的 Double GBS 即其工程近似。NQM 与一个真实 45M transformer 都印证了这一形态优于常数 batch；但精确的切换点依赖实践中难以获得的 $$\beta$$，如何在单次训练内自适应地确定它，仍是开放问题。
+后期增大 batch 的本质，是噪声损耗项 $$\frac{\eta^2}{2B}\operatorname{tr}(HC)$$ 随 $$1/B$$ 衰减、而 $$B_{\text{crit}}\sim \eta\operatorname{tr}(HC)/\|\mu\|^2$$ 随训练增大；固定 learning rate 下增大 batch 近似于一次 learning-rate decay，并提升硬件利用率。该做法见于 GPT-3、Llama 3、OLMo，仅较少绘入主图。最优 schedule 为截断幂律，在 LLM 的 hard regime 与离散约束下退化为“长期小 batch + 后期若干次翻倍”；Apertus 的 Double GBS 即其工程近似。NQM 与一个真实 45M transformer 都印证了这一形态优于常数 batch；但精确的切换点依赖实践中难以获得的 $$\beta$$，如何在单次训练内自适应地确定它，仍是开放问题。
 
 ## 参考资料
 

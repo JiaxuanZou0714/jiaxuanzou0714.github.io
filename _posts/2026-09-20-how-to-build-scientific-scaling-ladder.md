@@ -12,9 +12,7 @@ toc:
 lang: zh-CN
 ---
 
-本文基于**<u>公开文献与个人实践经验</u>**整理，**<u>不包含任何涉密内容</u>**。在上一篇博客 [《预训练与 scaling：一种通用方法论》]({% post_url 2026-09-07-pretrain-scaling-methodology-scientific-perspective %}) 中，我讨论了为什么预训练与 scaling 是一套通用方法论；本文则具体梳理在 LLM 预训练中，如何从零搭建一套可靠的 Scaling Ladder。
-
----
+本文基于**公开文献与个人实践经验**整理，**不包含任何涉密内容**。在上一篇博客 [《预训练与 scaling：一种通用方法论》]({% post_url 2026-09-07-pretrain-scaling-methodology-scientific-perspective %}) 中，我讨论了为什么预训练与 scaling 是一套通用方法论；本文则具体梳理在 LLM 预训练中，如何从零搭建一套可靠的 Scaling Ladder。
 
 ## 1. 基本概念与范围
 

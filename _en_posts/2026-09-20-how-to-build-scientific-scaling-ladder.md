@@ -1,5 +1,5 @@
 ---
-source_sha: ff4220a2eccc8387
+source_sha: 2569607abfcfc688
 layout: post
 title: "How to Build a Scientific Scaling Ladder"
 date: 2026-09-20 10:00:00
@@ -16,9 +16,7 @@ ref: how-to-build-scientific-scaling-ladder
 related_posts: false
 ---
 
-This post draws strictly on **<u>public literature and personal hands-on experience</u>** and **<u>contains no confidential information</u>**. In my previous post, [Pretraining and scaling: a universal methodology](/en/blog/2026/pretrain-scaling-methodology-scientific-perspective/), I discussed why pretraining and scaling form a general methodology across domains; here I walk through how to build a reliable LLM pretraining scaling ladder from scratch.
-
----
+This post draws strictly on **public literature and personal hands-on experience** and **contains no confidential information**. In my previous post, [Pretraining and scaling: a universal methodology](/en/blog/2026/pretrain-scaling-methodology-scientific-perspective/), I discussed why pretraining and scaling form a general methodology across domains; here I walk through how to build a reliable LLM pretraining scaling ladder from scratch.
 
 ## 1. Basics and Scope
 

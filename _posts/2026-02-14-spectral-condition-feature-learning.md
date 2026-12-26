@@ -33,8 +33,6 @@ NTK 框架的缺点在于，在它的setting下，训练后的权重仍然在初
 
 换句话说，μP 只是 Tensor Programs 这一伟大数学框架的一个副产品（尽管是极其有用的副产品，它允许我们在小模型上调参并零样本迁移到大模型，即hyperparameter transfer）。要真正理解 μP 的本质，我们需要回到更基础的数学规律中去。而本文要介绍的论文 [1]，正提供了一个切入点，通过谱范数来直观理解 feature learning 保持条件，以及如何通过这个保持条件导出 μP。
 
----
-
 ## 1. What is Feature Learning?
 
 考虑一个 $$L$$ 层 MLP。记第 $$\ell$$ 层的隐藏表示为 $$\boldsymbol{h}_\ell(\boldsymbol{x}) \in \mathbb{R}^{n_\ell}$$，经过一步梯度下降后的变化为 $$\Delta \boldsymbol{h}_\ell(\boldsymbol{x})$$。我们希望神经网络发生 feature learning，说白了就是希望特征发生显著的改变，所以我们把 feature learning 定义如下。
@@ -45,8 +43,6 @@ NTK 框架的缺点在于，在它的setting下，训练后的权重仍然在初
 > $$
 
 换句话说，特征向量每个分量的"典型大小"是 $$\Theta(1)$$（即常数量级，不随网络宽度 $$n$$ 变化），这是合理的，因为常见的激活函数被设计成接受 $$O(1)$$ 的输入并产生 $$O(1)$$ 的输出。同时，训练中的更新量的分量也是 $$\Theta(1)$$ 量级。这也是合理的——更大的更新会在宽度增大时爆炸（导致训练不稳定，发散），更小的更新会在宽度增大时消失（导致特征一直不变，即 lazy learning）。
-
----
 
 ## 2. Spectral Norm vs. Frobenius Norm
 
@@ -68,8 +64,6 @@ $$
 Frobenius 范数本质上在度量矩阵所有元素的"总能量"，它与矩阵的维度线性增长；而谱范数度量的是矩阵作为线性算子的最大放大倍数，更直接地反映了 $$\boldsymbol{A}\boldsymbol{v}$$ 的行为。从这个角度来看，由于神经网络里有大量形如 $$\boldsymbol{A}\boldsymbol{v}$$ 的线性运算，谱范数似乎是更合理的度量。
 
 这个差异也解释了为什么基于 Frobenius 范数或元素大小的 scaling 方案与基于谱范数的方案可能给出不同的结论。
-
----
 
 ## 3. 从 Feature Learning 推导谱条件
 
@@ -186,8 +180,6 @@ $$
 
 - 自适应优化器 (Adam)：对于 Adam 等逐元素处理梯度的优化器，论文在附录中证明，当宽度较大时，逐元素非线性处理能保持矩阵的 Frobenius 范数（最多相差常数倍），且梯度仍表现出类似独立向量外积的性质，因此结论同样适用。
 
----
-
 ## 4. 从谱条件到 μP
 
 要满足 Spectral Scaling Condition，最直接的方法是对权重和梯度进行谱归一化。例如，我们可以强制设定：
@@ -260,8 +252,6 @@ $$
 
 这与 μP 表（Yang et al., 2021 的 Table 3）完全一致。换句话说，谱 scaling 条件提供了 μP 的一种等价但更直观的推导方式。
 
----
-
 ## 5. 与其他参数化方案的对比
 
 ### 5.1 Standard Parametrization（SP）
@@ -300,8 +290,6 @@ $$
 {: .table .table-striped}
 
 
----
-
 ## 6. 实验验证
 
 为了验证上述理论推导，论文在不同宽度的 MLP 上进行了实验。下图展示了在 NTP 和 μP 缩放下，网络内部特征和权重变化的 scaling 行为。横坐标都是网络宽度 $$n$$，纵坐标都是特征变化量和权重变化量。
@@ -320,8 +308,6 @@ $$
 
 这证实了只有 μP 能够在大宽度的极限下保持非平凡的特征学习。
 
----
-
 ## 7. 如何理解唯一的最大缩放
 
 Spectral Scaling Condition 给出的是唯一的最大缩放（maximal scaling）。
@@ -329,8 +315,6 @@ Spectral Scaling Condition 给出的是唯一的最大缩放（maximal scaling�
 具体而言，如果任何 $$\|\boldsymbol{W}_\ell\|_*$$ 或 $$\|\Delta \boldsymbol{W}_\ell\|_*$$ 超过了 $$\Theta(\sqrt{n_\ell / n_{\ell-1}})$$，那么随着宽度增大，训练会发散。反过来，过小的 scaling 会导致 feature learning 不充分，甚至落入 lazy learning regime。μP（谱条件）正是让每一层的 feature learning 都尽可能充分的唯一解。
 
 这也是"maximal update parametrization"中"maximal"一词的来源。
-
----
 
 ## 8. 与 Tensor Programs 系列的关系
 
@@ -345,8 +329,6 @@ Spectral Scaling Condition 给出的是唯一的最大缩放（maximal scaling�
 {: .table .table-striped}
 
 在后续的系列文章中，我们将逐步深入 Tensor Programs 的形式化框架，理解 Master Theorem 如何给出任意神经网络计算的无穷宽极限。顺着本文继续读，最自然的下一篇是 [《Tensor Programs (二)：从TensorPrograms到 μP》]({% post_url 2026-03-02-tensor-programs-mup-intuition %})；如果你更关心 RMSNorm 架构下的几何对齐，也可以直接跳到 [《球面之上：从球面动力学到 μP》]({% post_url 2026-03-04-spherical-dynamics-mup %})。
-
----
 
 ## 参考文献
 

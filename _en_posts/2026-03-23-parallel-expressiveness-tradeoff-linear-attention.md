@@ -1,5 +1,5 @@
 ---
-source_sha: 1e027c4ab5c78a73
+source_sha: 8101ce450dbe7bb6
 layout: post
 title: "The Trade-off Between Parallelism and Expressiveness: Theoretical Boundaries from $AC^0$/$TC^0$ to Linear Attention"
 date: 2026-03-23 12:00:00
