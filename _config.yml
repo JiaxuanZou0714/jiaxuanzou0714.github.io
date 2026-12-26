@@ -79,7 +79,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: "Jiaxuan's Blog" # blog_name will be displayed in your blog page
+blog_name: "Jiaxuan’s Blog" # blog_name will be displayed in your blog page
 blog_description: "Notes on machine learning and optimization"
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
@@ -472,7 +472,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: ""
+      fonts: "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap"
   highlightjs:
     integrity:
       css:
