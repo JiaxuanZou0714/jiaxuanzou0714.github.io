@@ -1,5 +1,5 @@
 ---
-source_sha: 589c5a2dcb98f527
+source_sha: e16da5db531d67a8
 layout: post
 title: "Why does the batch size need to be doubled midway through LLM pretraining?"
 date: 2026-06-16 14:00:00

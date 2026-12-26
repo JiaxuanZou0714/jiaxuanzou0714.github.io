@@ -1,5 +1,5 @@
 ---
-source_sha: 0e3429f4dba670f8
+source_sha: dd3002654541bb75
 layout: post
 title: "Tensor Programs (Part 1): From the Spectral Condition of Feature Learning to μP"
 date: 2026-02-14 17:00:00
@@ -37,8 +37,6 @@ This is precisely the core question that the Tensor Programs line of research se
 
 In other words, μP is merely a byproduct of the great mathematical framework of Tensor Programs (albeit an extremely useful one, as it allows us to tune hyperparameters on small models and zero-shot transfer them to large models, i.e., hyperparameter transfer). To truly understand the essence of μP, we need to return to more fundamental mathematical laws. The paper [1] introduced in this article provides exactly such an entry point, offering an intuitive understanding of the condition for preserving feature learning through the spectral norm, and showing how μP can be derived from that condition.
 
----
-
 ## 1. What is Feature Learning?
 
 Consider an $$L$$-layer MLP. Let the hidden representation of layer $$\ell$$ be $$\boldsymbol{h}_\ell(\boldsymbol{x}) \in \mathbb{R}^{n_\ell}$$, and its change after one step of gradient descent be $$\Delta \boldsymbol{h}_\ell(\boldsymbol{x})$$. We want the neural network to undergo feature learning; in plain terms, we want the features to change significantly, so we define feature learning as follows.
@@ -49,8 +47,6 @@ Consider an $$L$$-layer MLP. Let the hidden representation of layer $$\ell$$ be 
 > $$
 
 In other words, the "typical magnitude" of each component of the feature vector is $$\Theta(1)$$ (i.e., constant order, not varying with network width $$n$$), which is reasonable because common activation functions are designed to accept inputs of order $$O(1)$$ and produce outputs of order $$O(1)$$. Meanwhile, the components of the update during training are also of order $$\Theta(1)$$. This is also reasonable—larger updates would explode as width increases (causing training instability and divergence), while smaller updates would vanish as width increases (causing features to remain unchanged, i.e., lazy learning).
-
----
 
 ## 2. Spectral Norm vs. Frobenius Norm
 
@@ -72,8 +68,6 @@ The derivation can be found in Su Jianlin's blog ([Fast estimation of the spectr
 The Frobenius norm essentially measures the "total energy" of all elements in a matrix, and it grows linearly with the matrix's dimension; in contrast, the spectral norm measures the maximum amplification factor of the matrix as a linear operator, more directly reflecting the behavior of $$\boldsymbol{A}\boldsymbol{v}$$. From this perspective, since neural networks contain a large number of linear operations of the form $$\boldsymbol{A}\boldsymbol{v}$$, the spectral norm seems to be a more reasonable metric.
 
 This difference also explains why scaling schemes based on the Frobenius norm or element-wise magnitude may yield different conclusions from those based on the spectral norm.
-
----
 
 ## 3. Deriving the Spectral Condition from Feature Learning
 
@@ -190,8 +184,6 @@ Although the above derivation is based on simplified assumptions, the original p
 
 - Adaptive optimizers (Adam): For optimizers like Adam that process gradients element-wise, the paper proves in the appendix that when the width is large, element-wise nonlinear processing preserves the Frobenius norm of the matrix (up to a constant factor), and the gradient still exhibits properties similar to outer products of independent vectors, so the conclusions apply as well.
 
----
-
 ## 4. From the Spectral Condition to μP
 
 To satisfy the Spectral Scaling Condition, the most direct method is to apply spectral normalization to weights and gradients. For example, we can enforce:
@@ -264,8 +256,6 @@ This unified formula covers all layers:
 
 This is fully consistent with the μP table (Table 3 of Yang et al., 2021). In other words, the Spectral Scaling Condition provides an equivalent but more intuitive derivation of μP.
 
----
-
 ## 5. Comparison with Other Parametrizations
 
 ### 5.1 Standard Parametrization (SP)
@@ -304,8 +294,6 @@ The spectral norm of the weight update decays to zero with width—this is the h
 {: .table .table-striped}
 
 
----
-
 ## 6. Experimental Verification
 
 To verify the above theoretical derivations, the paper conducts experiments on MLPs of varying widths. The figure below shows the scaling behavior of the changes in the network's internal features and weights under NTP and μP scaling. In both panels the horizontal axis is the network width $$n$$, and the vertical axes are the feature change and the weight change.
@@ -324,8 +312,6 @@ We can observe:
 
 This confirms that only μP is able to maintain non-trivial feature learning in the large-width limit.
 
----
-
 ## 7. How to Understand the Unique Maximal Scaling
 
 The Spectral Scaling Condition gives the unique maximal scaling.
@@ -333,8 +319,6 @@ The Spectral Scaling Condition gives the unique maximal scaling.
 Specifically, if any $$\|\boldsymbol{W}_\ell\|_*$$ or $$\|\Delta \boldsymbol{W}_\ell\|_*$$ exceeds $$\Theta(\sqrt{n_\ell / n_{\ell-1}})$$, training diverges as width increases. Conversely, overly small scaling leads to insufficient feature learning, or even falls into the lazy learning regime. μP (spectral condition) is precisely the unique solution that makes feature learning as sufficient as possible in every layer.
 
 This is also the origin of the word "maximal" in "maximal update parametrization."
-
----
 
 ## 8. Relationship with the Tensor Programs Series
 
@@ -349,8 +333,6 @@ This paper presents a method for deriving μP using basic linear algebra, bypass
 {: .table .table-striped}
 
 In the subsequent articles of this series, we will work step by step through the formal framework of Tensor Programs and see how the Master Theorem gives the infinite-width limit of arbitrary neural network computations. Continuing from this article, the most natural next read is [Tensor Programs (Part 2): From Tensor Programs to μP](/en/blog/2026/tensor-programs-mup-intuition/); if you are more concerned with geometric alignment under the RMSNorm architecture, you can also jump directly to [On the Hypersphere: From Spherical Dynamics to μP](/en/blog/2026/spherical-dynamics-mup/).
-
----
 
 ## References
 

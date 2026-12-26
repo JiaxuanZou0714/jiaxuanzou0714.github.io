@@ -82,7 +82,7 @@ $$
 
 若对 Transformer 施加更强的限制——深度、宽度、精度均为常数，且每步算术操作后立即将结果 round 或 clip 回固定有限字母表——那么每层每个位置的隐藏状态只取有限集合中的值。此时整层计算不再是在随 $$n$$ 增长的数值域上做聚合，而是在固定有限状态空间上做计数后查表。
 
-具体而言，对固定常数阈值 $$k$$，形如「某类 token 至少出现 $$k$$ 次」的谓词可以用深度 2、规模 $$n^k$$ 的 DNF/CNF 表示。因为 $$k$$ 为常数，这些聚合操作落在 $$\mathsf{AC}^0$$ 内。常数层复合后整体仍在 $$\mathsf{AC}^0$$ 中：
+具体而言，对固定常数阈值 $$k$$，形如“某类 token 至少出现 $$k$$ 次”的谓词可以用深度 2、规模 $$n^k$$ 的 DNF/CNF 表示。因为 $$k$$ 为常数，这些聚合操作落在 $$\mathsf{AC}^0$$ 内。常数层复合后整体仍在 $$\mathsf{AC}^0$$ 中：
 
 $$
 \text{constant-depth, width, bit precision} + \text{immediate rounding} \subseteq \mathsf{AC}^0.

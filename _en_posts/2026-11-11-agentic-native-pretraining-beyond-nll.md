@@ -1,5 +1,5 @@
 ---
-source_sha: ba66a76682bd9feb
+source_sha: 316dcb9c4804b17e
 layout: post
 title: "Pretraining in the Agentic Era Cannot Rely on NLL Alone: Notes on MAI, Beam, ML4, and Nemotron"
 date: 2026-11-11 12:00:00
@@ -26,8 +26,6 @@ Two observations stand out:
 
 Both observations point to the same issue: **pretraining and CPT / Mid-train are not designed from an agentic-native perspective; Mid-train is still treated simply as switching to clean static data for annealing, rather than giving the pre-RL checkpoint multi-turn interaction patterns and a high starting score.**
 
----
-
 ## 1. Comparing the Four Reports
 
 ### 1.1 The MAI Series
@@ -51,8 +49,6 @@ Compare this with Xiaomi's MiMo-V2.6 from the same period: during Mid-train, Xia
 
 Released mid-year, Nemotron 3 Ultra relies heavily on Mamba-2 for high throughput, skips dedicated agentic Mid-train, and only checks static benchmarks on the base model; even after distilling multiple strong open-weight models and running two rounds of MOPD in post-training, its performance on long-horizon bug fixing and deep search remains weak [[6]](https://arxiv.org/abs/2606.15007). With Nemotron 3.5 Super in late October, the team added an SWE Mid-train stage containing real multi-harness agent trajectories, dropped NLL as the acceptance metric in favor of solve rates across multiple agent harnesses after lightweight SFT, and beat the much larger Ultra on SWE-bench Pro with far fewer active parameters [[7]](https://arxiv.org/abs/2610.38095).
 
----
-
 ## 2. Legacy GDM Habits and a Guess About Gemini 3.1 Pro
 
 The deeper a team's GDM roots (MAI, Beam, and early ML4 before its mid-run adjustment), the more clearly two legacy GDM training habits appear:
@@ -65,8 +61,6 @@ This leads me to a speculative guess: **why did GDM's own Gemini 3.1 Pro look so
 When 3.1 Pro held the lead, models mainly competed on pretraining knowledge plus **single-turn ultra-long CoT**. Pure text CoT sits close to the distribution of textbooks and paper derivations in pretraining corpora; even if CPT only anneals on clean static text, the base model already supports step-by-step derivations that RL can amplify into strong single-turn CoT. Soon after, however, GPT and Claude moved into frequent multi-turn tool use, whereas my clear impression using Gemini at the time was that **it barely knew how to use tools and remained stuck in the era of pure ultra-long CoT.**
 
 Anyone who has worked on pretraining data knows a simple truth: **if you want a model to emit a certain pattern, that pattern needs to exist in your data first.** Output patterns suited for multi-turn, long-horizon agentic tasks (briefly analyzing the state $\to$ calling a tool to probe the environment $\to$ reading error logs or search results $\to$ backtracking and revising the plan $\to$ maintaining state across dozens of turns) barely exist in natural web pages or static code files. If CPT / Mid-train stays limited to annealing and long-context training on clean static data without injecting these multi-turn interaction patterns, RL alone can almost never elicit them from scratch.
-
----
 
 ## 3. Rethinking Pretraining and CPT from an Agentic-Native Perspective
 
@@ -84,16 +78,12 @@ Because PT and CPT train in parallel across full sequences at high MFU without w
 - **CPT / Mid-train stage**: focus on injecting multi-turn interaction patterns. Mix real or synthetic multi-turn tool-use trajectories, error localization and rollback traces, and interaction formats across diverse agent frameworks (multi-harness) into CPT (masking loss on environment observations and computing gradients only on reasoning and action tokens), and even switch optimizer states early like MiMo-V2.6 to match downstream large-batch training. Once the pre-RL checkpoint has complete interaction patterns and a high starting score, downstream RL only needs hundreds of thousands of rollouts and a few dozen large-batch updates to bring out strong performance.
 - **Fast iteration via RL + MOPD and feeding data back into CPT**: once CPT and SFT provide a solid initial policy, online RL can explore capability boundaries with modest sample budgets, merge domain specialists via shared-base MOPD, and feed filtered high-quality long-horizon trajectories back into the next round of CPT / CT (Mid-train), shortening month-long RL runs into multi-day iteration cycles. In industrial 1.1 or 1.2 minor-version updates, alongside adding targeted domain data (such as code-to-video or 3D modeling), teams routinely clean ultra-long user-returned traces (preserving tool use, agentic markdown, context summaries, and so on) into clean problem-to-action-to-answer trajectories, and fold them back into CPT together with task-specific RL trajectories for targeted capability improvements.
 
----
-
 ## 4. Two Unresolved Questions
 
 1. **Balancing CPT / SFT prior strength against exploration diversity.**
    Adding too many homogeneous trajectories from a single source into CPT and SFT raises pass@1 quickly, but can narrow the output distribution and drop entropy too fast, potentially lowering the pass@k ceiling and shrinking the exploration space for RL (likely one reason legacy GDM teams resisted synthetic data and distillation). How to inject multi-turn tool-use patterns and raise the starting score while preserving path diversity still needs further exploration.
 2. **Selecting observables on small-scale scaling ladders to reflect and predict flagship agentic capability.**
    Classical NLL scaling laws predict flagship loss accurately from small compute budgets; on multi-turn agent tasks, however, small models have not yet crossed emergence thresholds and environment variance is high. Even with lightweight SFT probes, rank stability and quantitative accuracy when extrapolating across two or three orders of magnitude remain far less mature than static BPB.
-
----
 
 ## References
 
