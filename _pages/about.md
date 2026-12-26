@@ -10,7 +10,7 @@ profile:
   image: headshot.png
   image_circular: false
 
-selected_papers: true
+selected_papers: false
 social: true
 
 announcements:
